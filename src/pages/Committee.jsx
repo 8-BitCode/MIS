@@ -23,6 +23,10 @@ import Lamar1 from "../Assets/Lamar.jpeg"
 import Eissa1 from "../Assets/Eissa.jpeg"
 import Eloise1 from "../Assets/Eloise.jpeg"
 import Kashish1 from "../Assets/Kashish.jpeg"
+import Danny1 from "../Assets/Danny1.jpeg";
+import Danny2 from "../Assets/Danny2.jpeg";
+import Danny3 from "../Assets/Danny3.jpeg";
+import Danny4 from "../Assets/Danny4.jpeg";
 
 // ── MEMBER DATA ──────────────────────────────────────────────────
 const INITIAL_MEMBERS = [
@@ -181,10 +185,23 @@ const INITIAL_MEMBERS = [
     photos: [Kashish1],
     pos: { top: 82, left: 72 },
     connections: ["member-6"]
-  }
+  },
+  {
+    id: "member-14",
+    file: "14",
+    role: "Special Advisor",
+    dept: "ADVISORY",
+    name: "Prof. Danny Dresner",
+    degree: "Professor of Cyber Security",
+    funFact:
+      "My grandfather was in the same class at school as Arthur Stanley Jefferson... better known as Stan Laurel!",
+    photos: [Danny1, Danny2, Danny3, Danny4],
+    pos: { top: 8, left: 40 },
+    connections: ["member-1"]
+  },
 ];
 
-const DEPARTMENTS = ["ALL UNITS", "EXECUTIVE", "OPERATIONS", "ADVOCACY", "DEVELOPMENT", "EVENTS", "INTELLIGENCE", "MEDIA"];
+const DEPARTMENTS = ["ALL UNITS", "EXECUTIVE", "ADVISORY", "OPERATIONS", "ADVOCACY", "DEVELOPMENT", "EVENTS", "INTELLIGENCE", "MEDIA"];
 
 function matchesDept(member, filter) {
   if (filter === "ALL UNITS") return true;
@@ -221,6 +238,7 @@ const DESKTOP_POS = {
   "member-11": { top: 78, left: 90 }, // Eissa
   "member-12": { top: 87, left: 18 }, // Eloise
   "member-13": { top: 87, left: 74 }, // Kashish
+  "member-14": { top: 8,  left: 40 }, // Danny
   "member-6":  { top: 82, left: 50 }  // Akram
 };
 
@@ -237,6 +255,7 @@ const COMPACT_POS = {
   "member-11": { top: 72, left: 12 }, // Eissa
   "member-12": { top: 76, left: 52 }, // Eloise
   "member-13": { top: 84, left: 86 }, // Kashish
+  "member-14": { top: 6,  left: 40 }, // Danny
   "member-6":  { top: 87, left: 34 }  // Akram
 };
 
@@ -244,7 +263,7 @@ const COMPACT_POS = {
 const TILT = {
   "member-1": -4, "member-2": 3, "member-3": 5, "member-4": -2, "member-5": 4,
   "member-6": -3, "member-7": -5, "member-8": 2, "member-9": -4, "member-10": 5,
-  "member-11": -2, "member-12": 3, "member-13": -5
+  "member-11": -2, "member-12": 3, "member-13": -5, "member-14": 2
 };
 
 const getCompact = () =>
