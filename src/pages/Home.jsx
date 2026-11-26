@@ -36,7 +36,7 @@ const STATS = [
   { code: "03", label: "EVENTS DELIVERED (25/26)", value: "15+" },
   { code: "04", label: "INSTAGRAM FOLLOWERS", value: "470+" },
   { code: "05", label: "LINKEDIN FOLLOWERS", value: "440+" },
-  { code: "06", label: "ACADEMIC DISCIPLINES", value: "8+" },
+  { code: "06", label: "ACADEMIC DISCIPLINES", value: "15+" },
 ];
 
 const CASE_FILES = [
