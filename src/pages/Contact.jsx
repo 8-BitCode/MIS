@@ -182,11 +182,41 @@ const CHANNELS = [
     radius: 95,
     height: 46,
   },
+  {
+    id: "speaker",
+    code: "N-07",
+    glyph: "SP",
+    label: "SPEAKER / EVENT",
+    tag: "GUEST SPEAKERS & EVENTS",
+    desc: "Want to give a talk, run an event, or collaborate on one with M.I.S.? Fill in the speaker/event form and the committee will be in touch.",
+    display: "Speaker/Event Form",
+    href: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBUQ1gxOFIzSjIxU0NSRTBSWjVaOEpETE1WWi4u",
+    copyValue: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBUQ1gxOFIzSjIxU0NSRTBSWjVaOEpETE1WWi4u",
+    external: true,
+    angleDeg: 10,
+    radius: 152,
+    height: 22,
+  },
+  {
+    id: "podcast",
+    code: "N-08",
+    glyph: "PC",
+    label: "PODCAST GUEST",
+    tag: "PODCAST BOOKINGS",
+    desc: "Interested in coming on the M.I.S. podcast? Register your interest through the podcast guest form.",
+    display: "Podcast Guest Form",
+    href: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBURE03UVJDS0M1WFY2M0pJS0ZCWUNYVDhOTy4u",
+    copyValue: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBURE03UVJDS0M1WFY2M0pJS0ZCWUNYVDhOTy4u",
+    external: true,
+    angleDeg: 130,
+    radius: 152,
+    height: 22,
+  },
 ];
 
 const CALENDLY = {
   id: "calendly",
-  code: "N-07",
+  code: "N-09",
   glyph: "??",
   label: "BOOK A SLOT",
   tag: "PENDING SETUP",
@@ -609,8 +639,8 @@ export default function Contact() {
           </div>
           <p className="relay-eyebrow"><span className="rec-dot" aria-hidden="true" />TRANSMISSION HUB · CLEARANCE: PUBLIC</p>
           <h1 className="relay-h1"><span className="prompt">&gt;</span><DecryptText text="OPEN A CHANNEL" trigger="mount" speed={30} /></h1>
-          <p className="relay-sub">Seven live masts on the relay field. Companies and organisations — route enquiries through <strong>email</strong>. Not a member yet? Look for <strong>JOIN M.I.S.</strong></p>
-          <p className="relay-status">SIGNAL STATUS: <span className="ok">6 CHANNELS LIVE</span> · <span className="pending">1 PENDING SETUP</span> · <span className="bearing">BEARING {String(bearing).padStart(3, "0")}°</span></p>
+          <p className="relay-sub">Nine masts on the relay field. Companies and organisations — route enquiries through <strong>email</strong>. Want to speak at an event or guest on the podcast? Use the <strong>SPEAKER / EVENT</strong> and <strong>PODCAST GUEST</strong> forms. Not a member yet? Look for <strong>JOIN M.I.S.</strong></p>
+          <p className="relay-status">SIGNAL STATUS: <span className="ok">8 CHANNELS LIVE</span> · <span className="pending">1 PENDING SETUP</span> · <span className="bearing">BEARING {String(bearing).padStart(3, "0")}°</span></p>
         </header>
 
         <section className="relay-main" style={viewMode === "list" ? { gridTemplateColumns: "1fr" } : undefined}>
