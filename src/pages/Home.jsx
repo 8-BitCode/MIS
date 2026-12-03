@@ -848,8 +848,16 @@ export default function Home() {
                 TRANSMISSION DECRYPTED
               </p>
 
-              <h1 className="cover-title">
-                <DecryptText text="MANCHESTER INTELLIGENCE SOCIETY" speed={20} delay={200} />
+              {/* Each line decrypts in a slot already sized to its final text
+                  (the invisible copy underneath), so nothing reflows or jumps
+                  while it scrambles. */}
+              <h1 className="cover-title" aria-label="The Manchester Intelligence Society">
+                {["THE MANCHESTER", "INTELLIGENCE SOCIETY"].map((line, i) => (
+                  <span className="cover-title-line" key={line} aria-hidden="true">
+                    <span className="cover-title-ghost">{line}</span>
+                    <DecryptText text={line} speed={30} delay={200 + i * 250} />
+                  </span>
+                ))}
               </h1>
 
               <p className="cover-motto">

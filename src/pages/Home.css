@@ -411,11 +411,25 @@ body:has(.home-page)::-webkit-scrollbar {
 .cover-title {
   margin: 0;
   max-width: 36rem;
-  font-size: clamp(1.35rem, 3.6vw, 2.4rem);
+  font-size: clamp(1rem, 4.6vw, 2.4rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: 0.08em;
   color: var(--fg);
+}
+
+/* stack the live text over an invisible copy of the final line */
+.cover-title-line {
+  display: grid;
+  white-space: nowrap;
+}
+
+.cover-title-line > * {
+  grid-area: 1 / 1;
+}
+
+.cover-title-ghost {
+  visibility: hidden;
 }
 
 .cover-motto {
