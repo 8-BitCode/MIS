@@ -32,6 +32,13 @@ export const PODCAST_LINK = {
   label: "PODCAST",
 };
 
+// SpyHack, the society's hackathon, has its own site too: same pattern again,
+// in SpyHack's red (see --spy in Nav.css).
+export const SPYHACK_LINK = {
+  href: "https://spyhack.manchesterintelligencesociety.com",
+  label: "SPYHACK",
+};
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -102,6 +109,16 @@ export default function Nav() {
             <span className="link-code" aria-hidden="true">↗</span>
             <span className="link-label">{PODCAST_LINK.label}</span>
           </a>
+
+          <a
+            className="site-nav-link site-nav-link--external site-nav-link--spyhack"
+            href={SPYHACK_LINK.href}
+            title="The UK's first student-led intelligence & national security hackathon — opens the SpyHack site"
+            onClick={() => playDossierOpen()}
+          >
+            <span className="link-code" aria-hidden="true">↗</span>
+            <span className="link-label">{SPYHACK_LINK.label}</span>
+          </a>
         </nav>
 
         <div className="site-nav-status" aria-hidden="true">
@@ -156,6 +173,17 @@ export default function Nav() {
             >
               <span className="link-code" aria-hidden="true">↗</span>
               <span className="link-label">{PODCAST_LINK.label}</span>
+              <span className="link-arrow">&gt;</span>
+            </a>
+          </li>
+          <li className="drawer-external">
+            <a
+              className="drawer-link drawer-link--external drawer-link--spyhack"
+              href={SPYHACK_LINK.href}
+              onClick={() => playDossierOpen()}
+            >
+              <span className="link-code" aria-hidden="true">↗</span>
+              <span className="link-label">{SPYHACK_LINK.label}</span>
               <span className="link-arrow">&gt;</span>
             </a>
           </li>

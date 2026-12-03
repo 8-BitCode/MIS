@@ -18,6 +18,8 @@
   --blog-dim: #5c1f47;
   --pod: #39d2ff; /* the podcast's own accent (signal cyan, as on its site) */
   --pod-dim: #123a45;
+  --spy: #ff3b1f; /* SpyHack's own accent (its signal red) */
+  --spy-dim: #5a1a12;
 
   position: sticky;
   top: 0;
@@ -199,6 +201,17 @@
   background: rgba(57, 210, 255, 0.08);
 }
 
+/* SpyHack follows the same recolouring trick. */
+.site-nav-link--spyhack,
+.drawer-link--spyhack {
+  --blog: var(--spy);
+  --blog-dim: var(--spy-dim);
+}
+
+.site-nav-link--spyhack:hover {
+  background: rgba(255, 59, 31, 0.08);
+}
+
 /* ── Status readout ─────────────────────────────────────────────── */
 .site-nav-status {
   display: flex;
@@ -247,7 +260,7 @@
 }
 
 .site-nav-drawer.is-open {
-  max-height: 26rem; /* five pages plus two external links */
+  max-height: 30rem; /* five pages plus three external links */
   border-top-color: var(--line-soft);
 }
 

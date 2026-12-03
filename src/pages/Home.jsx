@@ -14,6 +14,7 @@ const CIPHER_ANSWERS = {
   contact: "hungry",
 };
 
+import misLogo from "../Assets/logo.png";
 import spyVideo1 from "../Assets/spy.mp4";
 import spyVideo2 from "../Assets/spy2.mp4";
 import spyVideo3 from "../Assets/spy3.mp4";
@@ -818,36 +819,61 @@ export default function Home() {
         <div className="hero-frame ascii-box">
           <AsciiCorners />
 
-          <div className="hero-titlebar">
-            <span className="hero-titlebar-path">~/home/index.sys</span>
-            <span className="hero-titlebar-flag">CLEARANCE: PUBLIC</span>
+          {/* The hero is laid out as the cover of a classified file: a
+              classification strip, the society's crest at the centre, the
+              name set beneath it like an issuing agency, then the file line
+              and the actions. The crest is the cover — not an add-on. */}
+          <div className="cover-strip">
+            <span>~/home/index.sys</span>
+            <span className="cover-strip-mark">OFFICIAL · CLEARANCE: PUBLIC</span>
+            <span>FILE Nº 001</span>
           </div>
 
-          <div className="hero-content">
-            <p className="hero-eyebrow">
-              <span className="rec-dot" aria-hidden="true" />
-              TRANSMISSION DECRYPTED
-            </p>
+          <div className="cover">
+            <div className="cover-rail cover-rail--l" aria-hidden="true">
+              <span>EST.</span><span>MCR</span>
+            </div>
 
-            <h1 className="hero-title">
-              <DecryptText text="M.I.S." speed={45} delay={200} />
-            </h1>
+            <div className="cover-body">
+              <img
+                className="cover-crest"
+                src={misLogo}
+                alt="Manchester Intelligence Society crest"
+                width="926"
+                height="712"
+              />
 
-            <p className="hero-subtitle">
-              The Manchester Intelligence Society — from curiosity to capability.
-            </p>
+              <p className="cover-issuer">
+                <span className="rec-dot" aria-hidden="true" />
+                TRANSMISSION DECRYPTED
+              </p>
 
-            <div className="hero-actions">
-              <button className="hero-btn hero-btn--primary" onClick={scrollToBriefing}>
-                &gt; ACCESS BRIEFING
-              </button>
-              <Link
-                to="/contact"
-                className="hero-btn hero-btn--ghost"
-                onClick={() => playDossierOpen()}
-              >
-                JOIN THE UNIT &gt;
-              </Link>
+              <h1 className="cover-title">
+                <DecryptText text="MANCHESTER INTELLIGENCE SOCIETY" speed={20} delay={200} />
+              </h1>
+
+              <p className="cover-motto">
+                <span className="cover-rule" aria-hidden="true" />
+                FROM CURIOSITY TO CAPABILITY
+                <span className="cover-rule" aria-hidden="true" />
+              </p>
+
+              <div className="hero-actions">
+                <button className="hero-btn hero-btn--primary" onClick={scrollToBriefing}>
+                  &gt; ACCESS BRIEFING
+                </button>
+                <Link
+                  to="/contact"
+                  className="hero-btn hero-btn--ghost"
+                  onClick={() => playDossierOpen()}
+                >
+                  JOIN THE UNIT &gt;
+                </Link>
+              </div>
+            </div>
+
+            <div className="cover-rail cover-rail--r" aria-hidden="true">
+              <span>53.47°N</span><span>2.23°W</span>
             </div>
           </div>
 

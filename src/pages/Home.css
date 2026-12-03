@@ -339,9 +339,123 @@ body:has(.home-page)::-webkit-scrollbar {
 
 .hero-titlebar-flag { color: var(--flag); }
 
-.hero-content {
-  padding: clamp(1.5rem, 5vh, 3rem) clamp(1.25rem, 4vw, 2.75rem) 1.25rem;
+/* ── Hero as a file cover ──────────────────────────────────────── */
+.cover-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+
+.cover-strip > :last-child { text-align: right; }
+
+.cover-strip-mark {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--flag);
+  color: var(--flag);
+  letter-spacing: 0.16em;
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+}
+
+/* thin vertical margins, like the edges of a printed form */
+.cover-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  color: var(--fg-dim);
+  writing-mode: vertical-rl;
+}
+.cover-rail--l { border-right: 1px dashed var(--line-soft); transform: rotate(180deg); }
+.cover-rail--r { border-left: 1px dashed var(--line-soft); }
+
+.cover-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
+  padding: clamp(1.25rem, 4vh, 2.25rem) clamp(1rem, 4vw, 2.5rem) clamp(1.25rem, 3vh, 1.75rem);
+}
+
+.cover-crest {
+  display: block;
+  /* the PNG has empty space above the triangle, so crop it with a negative margin */
+  height: clamp(8rem, 30vh, 15rem);
+  width: auto;
+  margin-top: calc(clamp(8rem, 30vh, 15rem) * -0.16);
+  margin-bottom: 0.25rem;
+}
+
+.cover-issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.cover-title {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(1.35rem, 3.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+}
+
+.cover-motto {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.cover-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.cover-body .hero-actions {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .cover-strip {
+    grid-template-columns: 1fr auto;
+  }
+  .cover-strip > :first-child { display: none; }
+
+  .cover {
+    grid-template-columns: 1fr;
+  }
+  .cover-rail { display: none; }
+
+  .cover-motto {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
 }
 
 .hero-eyebrow {
