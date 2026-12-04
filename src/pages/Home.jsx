@@ -14,7 +14,7 @@ const CIPHER_ANSWERS = {
   contact: "hungry",
 };
 
-import misLogo from "../Assets/logo.png";
+import misBadge from "../Assets/badge.webp";
 import spyVideo1 from "../Assets/spy.mp4";
 import spyVideo2 from "../Assets/spy2.mp4";
 import spyVideo3 from "../Assets/spy3.mp4";
@@ -837,10 +837,10 @@ export default function Home() {
             <div className="cover-body">
               <img
                 className="cover-crest"
-                src={misLogo}
-                alt="Manchester Intelligence Society crest"
-                width="926"
-                height="712"
+                src={misBadge}
+                alt="Manchester Intelligence Society badge"
+                width="720"
+                height="720"
               />
 
               <p className="cover-issuer">

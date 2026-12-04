@@ -377,10 +377,8 @@ body:has(.home-page)::-webkit-scrollbar {
 
 .cover-crest {
   display: block;
-  /* the PNG has empty space above the triangle, so crop it with a negative margin */
-  height: clamp(8rem, 30vh, 15rem);
+  height: clamp(8rem, 30vh, 14rem);
   width: auto;
-  margin-top: calc(clamp(8rem, 30vh, 15rem) * -0.16);
   margin-bottom: 0.25rem;
 }
 
