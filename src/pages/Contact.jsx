@@ -107,7 +107,7 @@ const CHANNELS = [
     copyValue: "manchester.intelligence@manchesterstudentsunion.com",
     external: false,
     angleDeg: 90,
-    radius: 95,
+    radius: 105,
     height: 56,
   },
   {
@@ -120,8 +120,8 @@ const CHANNELS = [
     display: "linkedin.com/company/manchester-intelligence-society",
     href: "https://www.linkedin.com/company/manchester-intelligence-society/",
     external: true,
-    angleDeg: 150,
-    radius: 95,
+    angleDeg: 135,
+    radius: 105,
     height: 40,
   },
   {
@@ -134,8 +134,8 @@ const CHANNELS = [
     display: "instagram.com/uom_mis",
     href: "https://www.instagram.com/uom_mis/",
     external: true,
-    angleDeg: 210,
-    radius: 95,
+    angleDeg: 180,
+    radius: 105,
     height: 40,
   },
   {
@@ -148,8 +148,8 @@ const CHANNELS = [
     display: "discord.gg/acnwqfk3X2",
     href: "https://discord.gg/acnwqfk3X2",
     external: true,
-    angleDeg: 270,
-    radius: 95,
+    angleDeg: 225,
+    radius: 105,
     height: 40,
   },
   {
@@ -162,8 +162,8 @@ const CHANNELS = [
     display: "linktr.ee/manchester.intelligence",
     href: "https://linktr.ee/manchester.intelligence",
     external: true,
-    angleDeg: 330,
-    radius: 95,
+    angleDeg: 270,
+    radius: 105,
     height: 40,
   },
   {
@@ -178,8 +178,8 @@ const CHANNELS = [
     external: true,
     featured: true,
     flagLabel: "JOIN NOW",
-    angleDeg: 30,
-    radius: 95,
+    angleDeg: 0,
+    radius: 105,
     height: 46,
   },
   {
@@ -187,31 +187,42 @@ const CHANNELS = [
     code: "N-07",
     glyph: "SP",
     label: "SPEAKER / EVENT",
-    tag: "GUEST SPEAKERS & EVENTS",
+    tag: "OPEN CALL — SPEAKERS & EVENTS",
     desc: "Want to give a talk, run an event, or collaborate on one with M.I.S.? Fill in the speaker/event form and the committee will be in touch.",
     display: "Speaker/Event Form",
     href: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBUQ1gxOFIzSjIxU0NSRTBSWjVaOEpETE1WWi4u",
     copyValue: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBUQ1gxOFIzSjIxU0NSRTBSWjVaOEpETE1WWi4u",
     external: true,
-    angleDeg: 10,
-    radius: 152,
-    height: 22,
+    featured: true,
+    flagLabel: "SPEAK",
+    tone: "#3ddc84",
+    angleDeg: 45,
+    radius: 105,
+    height: 46,
   },
   {
     id: "podcast",
     code: "N-08",
     glyph: "PC",
     label: "PODCAST GUEST",
-    tag: "PODCAST BOOKINGS",
+    tag: "OPEN CALL — PODCAST GUESTS",
     desc: "Interested in coming on the M.I.S. podcast? Register your interest through the podcast guest form.",
     display: "Podcast Guest Form",
     href: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBURE03UVJDS0M1WFY2M0pJS0ZCWUNYVDhOTy4u",
     copyValue: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B8tSwU5hu0qBivA1z6kad6TEYr8brz5Himzedsbl3lBURE03UVJDS0M1WFY2M0pJS0ZCWUNYVDhOTy4u",
     external: true,
-    angleDeg: 130,
-    radius: 152,
-    height: 22,
+    featured: true,
+    flagLabel: "PODCAST",
+    tone: "#3ddc84",
+    angleDeg: 315,
+    radius: 105,
+    height: 46,
   },
+];
+
+const OPEN_CALLS = [
+  { ...CHANNELS.find((c) => c.id === "speaker"), callTitle: "SPEAK AT M.I.S.", callSub: "Talks, workshops & events" },
+  { ...CHANNELS.find((c) => c.id === "podcast"), callTitle: "GUEST ON THE PODCAST", callSub: "Come on the show" },
 ];
 
 const CALENDLY = {
@@ -226,6 +237,10 @@ const CALENDLY = {
   height: 13,
   dormant: true,
 };
+
+// Featured masts normally glow purple (--featured). A channel can set its own
+// `tone` to recolour every featured part of it: link, packet, mast, chip, tag.
+const toneStyle = (c) => (c.tone ? { "--featured": c.tone } : undefined);
 
 const HUB_HEIGHT = 82;
 
@@ -639,9 +654,36 @@ export default function Contact() {
           </div>
           <p className="relay-eyebrow"><span className="rec-dot" aria-hidden="true" />TRANSMISSION HUB · CLEARANCE: PUBLIC</p>
           <h1 className="relay-h1"><span className="prompt">&gt;</span><DecryptText text="OPEN A CHANNEL" trigger="mount" speed={30} /></h1>
-          <p className="relay-sub">Nine masts on the relay field. Companies and organisations — route enquiries through <strong>email</strong>. Want to speak at an event or guest on the podcast? Use the <strong>SPEAKER / EVENT</strong> and <strong>PODCAST GUEST</strong> forms. Not a member yet? Look for <strong>JOIN M.I.S.</strong></p>
+          <p className="relay-sub">Nine masts on the relay field. Companies and organisations — route enquiries through <strong>email</strong>. Want to <strong className="relay-sub-call">speak at an event</strong> or <strong className="relay-sub-call">guest on the podcast</strong>? Use the open calls below. Not a member yet? Look for <strong>JOIN M.I.S.</strong></p>
           <p className="relay-status">SIGNAL STATUS: <span className="ok">8 CHANNELS LIVE</span> · <span className="pending">1 PENDING SETUP</span> · <span className="bearing">BEARING {String(bearing).padStart(3, "0")}°</span></p>
         </header>
+
+        {/* Open calls: the two forms people most often come here for, in a
+            full-width strip between the intro and the relay field. */}
+        <section className="open-calls ascii-box" aria-label="Open calls">
+          <AsciiCorners />
+          <div className="open-calls-label">
+            <span className="open-calls-flag"><span className="open-calls-dot" aria-hidden="true" />OPEN CALLS</span>
+            <span className="open-calls-note">Work with M.I.S. — pick one</span>
+          </div>
+          {OPEN_CALLS.map((c) => (
+            <a
+              key={c.id}
+              className="open-call"
+              href={c.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playDossierOpen()}
+            >
+              <span className="open-call-glyph" aria-hidden="true">{c.glyph}</span>
+              <span className="open-call-text">
+                <span className="open-call-title">{c.callTitle}</span>
+                <span className="open-call-sub">{c.callSub}</span>
+              </span>
+              <span className="open-call-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </section>
 
         <section className="relay-main" style={viewMode === "list" ? { gridTemplateColumns: "1fr" } : undefined}>
           {viewMode === "3d" ? (
@@ -676,12 +718,13 @@ export default function Contact() {
                             id={`link-${n.id}`}
                             d={`M ${hubGeom.top.x.toFixed(1)} ${hubGeom.top.y.toFixed(1)} Q ${n.mid.x.toFixed(1)} ${n.mid.y.toFixed(1)} ${n.top.x.toFixed(1)} ${n.top.y.toFixed(1)}`}
                             className={`signal-link ${isDormant ? "is-dormant" : ""} ${n.priority ? "is-priority" : ""} ${n.featured ? "is-featured" : ""} ${isActiveRoute ? "is-active-route" : ""}`}
+                            style={toneStyle(n)}
                           />
                         );
                       })}
 
                       {!transmittingNode && allNodes.filter((n) => !n.dormant).map((n) => (
-                        <circle key={`packet-${n.id}`} r="2.2" className={`signal-packet ${n.priority ? "is-priority" : ""} ${n.featured ? "is-featured" : ""}`}>
+                        <circle key={`packet-${n.id}`} r="2.2" className={`signal-packet ${n.priority ? "is-priority" : ""} ${n.featured ? "is-featured" : ""}`} style={toneStyle(n)}>
                           <animateMotion dur={n.priority || n.featured ? "2s" : "2.8s"} repeatCount="indefinite">
                             <mpath href={`#link-${n.id}`} xlinkHref={`#link-${n.id}`} />
                           </animateMotion>
@@ -812,6 +855,7 @@ export default function Contact() {
                               x2={n.top.x}
                               y2={n.top.y}
                               className={`mast-line ${n.dormant ? "is-dormant" : ""} ${n.priority ? "is-priority" : ""} ${n.featured ? "is-featured" : ""} ${isExtending ? "is-extending" : ""}`}
+                              style={toneStyle(n)}
                             />
                             <ellipse cx={n.base.x} cy={n.base.y} rx="7" ry="3.2" className={`mast-foot ${n.dormant ? "is-dormant" : ""}`} />
                           </g>
@@ -959,6 +1003,7 @@ export default function Contact() {
                           <button
                             type="button"
                             className={`node-chip ascii-box ${c.priority ? "is-priority" : ""} ${c.featured ? "is-featured" : ""} ${c.dormant ? "node-chip--dormant" : ""} ${isActive ? "is-active" : ""} ${isTransmittingThis ? "is-routing" : ""}`}
+                            style={toneStyle(c)}
                             onMouseEnter={() => handleNodeHover(c)}
                             onMouseLeave={() => handleNodeLeave(c)}
                             onFocus={() => handleNodeHover(c)}
@@ -1030,7 +1075,7 @@ export default function Contact() {
                       <span className="readout-eyebrow">
                         {active.code} // {active.label}
                       </span>
-                      <span className={`readout-tag ${active.priority ? "is-priority" : ""} ${active.featured ? "is-featured" : ""} ${active.dormant ? "is-dormant" : ""}`}>
+                      <span className={`readout-tag ${active.priority ? "is-priority" : ""} ${active.featured ? "is-featured" : ""} ${active.dormant ? "is-dormant" : ""}`} style={toneStyle(active)}>
                         {active.tag}
                       </span>
                       <p className="readout-desc">{active.desc}</p>
@@ -1076,6 +1121,7 @@ export default function Contact() {
                       <button
                         type="button"
                         className={`mobile-row ascii-box ${c.priority ? "is-priority" : ""} ${c.featured ? "is-featured" : ""} ${c.dormant ? "is-dormant" : ""} ${isOpen ? "is-open" : ""}`}
+                        style={toneStyle(c)}
                         onClick={() => setOpenMobileId(isOpen ? null : c.id)}
                       >
                         <span className="mobile-row-code">{c.code}</span>
@@ -1089,7 +1135,7 @@ export default function Contact() {
                       <div className={`mobile-drawer ${isOpen ? "is-open" : ""}`}>
                         <div className="mobile-drawer-inner">
                           <span className="readout-eyebrow">{c.code} // {c.label}</span>
-                          <span className={`readout-tag ${c.priority ? "is-priority" : ""} ${c.featured ? "is-featured" : ""} ${c.dormant ? "is-dormant" : ""}`}>
+                          <span className={`readout-tag ${c.priority ? "is-priority" : ""} ${c.featured ? "is-featured" : ""} ${c.dormant ? "is-dormant" : ""}`} style={toneStyle(c)}>
                             {c.tag}
                           </span>
                           <p className="readout-desc">{c.desc}</p>

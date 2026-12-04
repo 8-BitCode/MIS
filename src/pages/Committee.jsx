@@ -2,31 +2,31 @@ import React, { useState, useEffect, useCallback, useRef, useMemo, memo } from "
 import "./Committee.css";
 import Nav from "./Nav";
 import { markStage, useClearance } from "./clearance";
-import Sana1 from "../Assets/Sana1.jpeg";
-import Pau1 from "../Assets/Pau1.jpeg";
-import Pau2 from "../Assets/Pau2.jpeg";
-import Pau3 from "../Assets/Pau3.jpeg";
-import Pau4 from "../Assets/Pau4.jpeg";
-import Pau5 from "../Assets/Pau5.jpeg";
-import Akram1 from "../Assets/Akram1.png";
-import Akram2 from "../Assets/Akram2.png";
-import Amelia1 from "../Assets/Amelia1.jpeg";
-import Amelia2 from "../Assets/Amelia2.jpeg";
-import Viral1 from "../Assets/Viral1.png"
-import Viral2 from "../Assets/Viral2.png"
-import Viral3 from "../Assets/Viral3.png"
-import Valeria1 from "../Assets/Valeria1.png"
-import Kareena1 from "../Assets/Kareena.jpeg"
-import San1 from "../Assets/San.jpeg"
-import Jhanak1 from "../Assets/Jhanak.jpeg"
-import Lamar1 from "../Assets/Lamar.jpeg"
-import Eissa1 from "../Assets/Eissa.jpeg"
-import Eloise1 from "../Assets/Eloise.jpeg"
-import Kashish1 from "../Assets/Kashish.jpeg"
-import Danny1 from "../Assets/Danny1.jpeg";
-import Danny2 from "../Assets/Danny2.jpeg";
-import Danny3 from "../Assets/Danny3.jpeg";
-import Danny4 from "../Assets/Danny4.jpeg";
+import Sana1 from "../Assets/Sana1.webp";
+import Pau1 from "../Assets/Pau1.webp";
+import Pau2 from "../Assets/Pau2.webp";
+import Pau3 from "../Assets/Pau3.webp";
+import Pau4 from "../Assets/Pau4.webp";
+import Pau5 from "../Assets/Pau5.webp";
+import Akram1 from "../Assets/Akram1.webp";
+import Akram2 from "../Assets/Akram2.webp";
+import Amelia1 from "../Assets/Amelia1.webp";
+import Amelia2 from "../Assets/Amelia2.webp";
+import Viral1 from "../Assets/Viral1.webp"
+import Viral2 from "../Assets/Viral2.webp"
+import Viral3 from "../Assets/Viral3.webp"
+import Valeria1 from "../Assets/Valeria1.webp"
+import Kareena1 from "../Assets/Kareena.webp"
+import San1 from "../Assets/San.webp"
+import Jhanak1 from "../Assets/Jhanak.webp"
+import Lamar1 from "../Assets/Lamar.webp"
+import Eissa1 from "../Assets/Eissa.webp"
+import Eloise1 from "../Assets/Eloise.webp"
+import Kashish1 from "../Assets/Kashish.webp"
+import Danny1 from "../Assets/Danny1.webp";
+import Danny2 from "../Assets/Danny2.webp";
+import Danny3 from "../Assets/Danny3.webp";
+import Danny4 from "../Assets/Danny4.webp";
 
 // ── MEMBER DATA ──────────────────────────────────────────────────
 const INITIAL_MEMBERS = [

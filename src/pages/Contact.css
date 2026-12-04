@@ -168,6 +168,7 @@
   color: var(--fg-dim);
 }
 .relay-sub strong { color: var(--accent); font-weight: 600; }
+.relay-sub strong.relay-sub-call { color: #3ddc84; }
 
 .relay-status {
   margin: 0.75rem 0 0;
@@ -1258,5 +1259,175 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ── Open calls strip (between the intro and the relay field) ─── */
+.open-calls {
+  --call: #3ddc84;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto 1.5rem;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 1fr);
+  border-color: rgba(61, 220, 132, 0.5);
+}
+
+.open-calls .ascii-corner { color: var(--call); }
+
+.open-calls-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-right: 1px dashed rgba(61, 220, 132, 0.35);
+}
+
+.open-calls-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--call);
+}
+
+.open-calls-note {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-dim);
+}
+
+.open-calls-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--call);
+  box-shadow: 0 0 8px var(--call);
+  animation: open-calls-blink 1.4s ease-in-out infinite;
+}
+
+.open-call {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.75rem 0.75rem 0.75rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--call);
+  color: #07090a;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.open-calls-label + .open-call { margin-left: 0.75rem; }
+
+.open-call:hover,
+.open-call:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 0 18px rgba(61, 220, 132, 0.35);
+}
+
+.open-call:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.open-call-glyph {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid rgba(7, 9, 10, 0.5);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.open-call-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.open-call-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.open-call-sub {
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+.open-call-arrow {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+@keyframes open-calls-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (max-width: 60rem) {
+  .open-calls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .open-calls-label {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    border-right: 0;
+    border-bottom: 1px dashed rgba(61, 220, 132, 0.35);
+  }
+  .open-calls-label + .open-call { margin-left: 0.75rem; }
+}
+
+@media (max-width: 40rem) {
+  .open-calls {
+    grid-template-columns: 1fr;
+  }
+  .open-call,
+  .open-calls-label + .open-call {
+    margin: 0.75rem 0.75rem 0;
+  }
+  .open-call:last-child { margin-bottom: 0.75rem; }
+  .open-calls-note { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-calls-dot { animation: none; }
+  .open-call { transition: none; }
+  .open-call:hover { transform: none; }
+}
+
+/* ── Phones: compact masts so nine of them don't pile up ──────────
+   The chip keeps its glyph and flag; the code and name move to the
+   readout, which already shows them when a mast is tapped. */
+@media (max-width: 40rem) {
+  .relay-field { aspect-ratio: 1 / 1; }
+
+  .node-chip {
+    width: auto;
+    min-width: 2.4rem;
+    padding: 0.3rem 0.35rem;
+  }
+
+  .node-chip .node-code,
+  .node-chip .node-label {
+    display: none;
+  }
+
+  .node-chip .node-glyph {
+    font-size: 0.85rem;
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "MISMCR",
+  "name": "Manchester Intelligence Society",
   "short_name": "MIS",
   "icons": [
     {
@@ -15,8 +15,8 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#07090a",
+  "background_color": "#07090a",
   "display": "standalone",
   "start_url": "/"
 }

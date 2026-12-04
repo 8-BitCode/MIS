@@ -8,11 +8,15 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import TacticalCursor from "./components/TacticalCursor";
 import ScrollToTop from "./components/ScrollToTop"; // <-- Import ScrollToTop
+import RouteTitle from "./components/RouteTitle";
 
 export default () => (
   <BrowserRouter>
     {/* Scroll to top on route change */}
     <ScrollToTop />
+
+    {/* Per-page browser-tab titles */}
+    <RouteTitle />
     
     {/* Mount the cursor globally above all routes */}
     <TacticalCursor />
