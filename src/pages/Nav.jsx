@@ -39,6 +39,16 @@ export const SPYHACK_LINK = {
   label: "SPYHACK",
 };
 
+// Get Involved is a page on this site, but it is deliberately NOT in
+// SITE_LINKS: the numbered pages in the box are the puzzle route, and this
+// must never look like one of them. It sits outside the box as a solid
+// amber button (see .site-nav-cta in Nav.css), with a star instead of a
+// number, so it reads as a call to action rather than another file.
+export const GET_INVOLVED_LINK = {
+  to: "/get-involved",
+  label: "GET INVOLVED",
+};
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -89,6 +99,15 @@ export default function Nav() {
               </NavLink>
             ))}
           </div>
+
+          <NavLink
+            to={GET_INVOLVED_LINK.to}
+            className={({ isActive }) => `site-nav-cta ${isActive ? "is-active" : ""}`}
+            onClick={() => playDossierOpen()}
+          >
+            <span className="link-code" aria-hidden="true">★</span>
+            <span className="link-label">{GET_INVOLVED_LINK.label}</span>
+          </NavLink>
 
           <a
             className="site-nav-link site-nav-link--external"
@@ -154,6 +173,17 @@ export default function Nav() {
               </NavLink>
             </li>
           ))}
+          <li className="drawer-cta">
+            <NavLink
+              to={GET_INVOLVED_LINK.to}
+              className={({ isActive }) => `drawer-link drawer-link--cta ${isActive ? "is-active" : ""}`}
+              onClick={() => playDossierOpen()}
+            >
+              <span className="link-code" aria-hidden="true">★</span>
+              <span className="link-label">{GET_INVOLVED_LINK.label}</span>
+              <span className="link-arrow">&gt;</span>
+            </NavLink>
+          </li>
           <li className="drawer-external">
             <a
               className="drawer-link drawer-link--external"

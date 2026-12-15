@@ -20,6 +20,7 @@
   --pod-dim: #123a45;
   --spy: #ff3b1f; /* SpyHack's own accent (its signal red) */
   --spy-dim: #5a1a12;
+  --cta: #ffcf5c; /* Get Involved: amber, used nowhere else in the nav */
 
   position: sticky;
   top: 0;
@@ -86,6 +87,7 @@
 
 /* ── Desktop links ──────────────────────────────────────────────── */
 .site-nav-links {
+  white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -212,6 +214,52 @@
   background: rgba(255, 59, 31, 0.08);
 }
 
+/* Get Involved: a solid amber button outside the numbered box, with a
+   star instead of a number, so it never reads as one of the puzzle pages. */
+.site-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--cta);
+  color: #07090a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 1px solid var(--cta);
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.site-nav-cta .link-code {
+  color: #07090a;
+}
+
+.site-nav-cta:hover,
+.site-nav-cta:focus-visible,
+.site-nav-cta.is-active {
+  filter: brightness(1.08);
+  box-shadow: 0 0 14px rgba(255, 207, 92, 0.35);
+}
+
+.drawer-cta {
+  margin-top: 0.6rem;
+}
+
+.drawer-link--cta {
+  background: var(--cta);
+  color: #07090a;
+  font-weight: 700;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  border-bottom: 0;
+}
+
+.drawer-link--cta .link-code,
+.drawer-link--cta .link-arrow {
+  color: #07090a;
+}
+
 /* ── Status readout ─────────────────────────────────────────────── */
 .site-nav-status {
   display: flex;
@@ -260,7 +308,7 @@
 }
 
 .site-nav-drawer.is-open {
-  max-height: 30rem; /* five pages plus three external links */
+  max-height: 34rem; /* five pages, Get Involved and three external links */
   border-top-color: var(--line-soft);
 }
 
@@ -347,7 +395,7 @@
   }
 }
 
-@media (max-width: 56rem) {
+@media (max-width: 62rem) { /* switch to the menu before the bar overflows */
   .site-nav-links,
   .site-nav-status {
     display: none;

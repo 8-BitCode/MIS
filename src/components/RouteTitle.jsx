@@ -11,6 +11,7 @@ const TITLES = {
   "/events": `Events · ${SITE}`,
   "/partnerships": `Partnerships · ${SITE}`,
   "/contact": `Contact · ${SITE}`,
+  "/get-involved": `Get Involved · ${SITE}`,
 };
 
 export default function RouteTitle() {

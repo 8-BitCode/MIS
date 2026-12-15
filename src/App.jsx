@@ -5,6 +5,7 @@ import Committee from "./pages/Committee";
 import Events from "./pages/Events";
 import Partnerships from "./pages/Partnerships";
 import Contact from "./pages/Contact";
+import GetInvolved from "./pages/GetInvolved";
 import NotFound from "./pages/NotFound";
 import TacticalCursor from "./components/TacticalCursor";
 import ScrollToTop from "./components/ScrollToTop"; // <-- Import ScrollToTop
@@ -27,6 +28,8 @@ export default () => (
       <Route path="/events" element={<Events />} />
       <Route path="/partnerships" element={<Partnerships />} />
       <Route path="/contact" element={<Contact />} />
+      {/* Not a puzzle page: kept out of SITE_LINKS on purpose (see Nav.jsx) */}
+      <Route path="/get-involved" element={<GetInvolved />} />
       {/* Catch-all: must stay last so it only matches unknown addresses */}
       <Route path="*" element={<NotFound />} />
     </Routes>

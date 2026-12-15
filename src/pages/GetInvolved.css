@@ -1,0 +1,248 @@
+/* ══════════════════════════════════════════════════════════════════
+   GET INVOLVED — amber throughout, matching its nav button, so it reads
+   as separate from the numbered case-file pages. The podcast card uses
+   the podcast's cyan, as in the nav.
+   ══════════════════════════════════════════════════════════════════ */
+
+.gi-page {
+  --bg: #07090a;
+  --panel: #0d1110;
+  --line: #24302c;
+  --fg: #cdd8d2;
+  --fg-dim: #8a9a93;
+  --amber: #ffcf5c;
+  --pod: #39d2ff;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "IBM Plex Mono", monospace;
+  padding: clamp(5rem, 10vh, 6.5rem) clamp(1rem, 4vw, 3rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gi-page * { box-sizing: border-box; }
+
+.gi-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: repeating-linear-gradient(180deg, var(--fg) 0px, var(--fg) 1px, transparent 1px, transparent 3px);
+}
+
+.gi-page .ascii-box { background: var(--panel); }
+.gi-page .ascii-corner { background: var(--panel); color: var(--line); }
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.gi-header,
+.gi-grid,
+.gi-other {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 68rem;
+}
+
+.gi-header { margin-bottom: 2rem; }
+
+.gi-path {
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-dim);
+}
+
+.gi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0 0.5rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+}
+
+.gi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+  animation: gi-blink 1.4s ease-in-out infinite;
+}
+
+.gi-h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.gi-prompt {
+  color: var(--amber);
+  margin-right: 0.5rem;
+}
+
+.gi-sub {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--fg-dim);
+}
+
+/* ── Cards ──────────────────────────────────────────────────────── */
+.gi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.gi-card {
+  --tone: var(--amber);
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--tone);
+}
+
+.gi-card--podcast { --tone: var(--pod); }
+
+.gi-card-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 1.1rem;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--fg-dim);
+}
+
+.gi-card-status { color: var(--tone); }
+
+.gi-card-body {
+  flex: 1;
+  padding: 1.4rem 1.4rem 0.6rem;
+}
+
+.gi-card-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  color: var(--tone);
+}
+
+.gi-card-lead {
+  margin: 0.6rem 0 1.4rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.gi-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--fg-dim);
+}
+
+.gi-card-list {
+  margin: 0 0 1.3rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.gi-card-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.gi-card-list li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  color: var(--tone);
+}
+
+.gi-card-next {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--fg-dim);
+}
+
+.gi-card-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.4rem;
+  padding: 1rem 1.2rem;
+  background: var(--tone);
+  color: #07090a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.gi-card-cta:hover,
+.gi-card-cta:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.gi-card-cta:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+/* ── Other ways in ──────────────────────────────────────────────── */
+.gi-other {
+  margin-top: 2rem;
+  padding: 1.1rem 1.4rem;
+}
+
+.gi-other-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  font-size: 0.82rem;
+}
+
+.gi-other-links a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 0.15rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.gi-other-links a:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+@keyframes gi-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (max-width: 52rem) {
+  .gi-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gi-dot { animation: none; }
+  .gi-card-cta { transition: none; }
+  .gi-card-cta:hover { transform: none; }
+}
