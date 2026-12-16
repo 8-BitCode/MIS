@@ -81,8 +81,8 @@ const INITIAL_MEMBERS = [
   {
     id: "member-5",
     file: "05",
-    role: "Secretary",
-    dept: ["OPERATIONS", "EXECUTIVE"],
+    role: "Co-Chief",
+    dept: "EXECUTIVE",
     name: "Pau Carrillo Velasco",
     degree: "Computer Science",
     funFact: "I’ve lived in 4 different continents",
