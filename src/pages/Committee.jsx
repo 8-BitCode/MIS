@@ -29,6 +29,7 @@ import Danny3 from "../Assets/Danny3.webp";
 import Danny4 from "../Assets/Danny4.webp";
 import Briselda1 from "../Assets/Briselda.webp";
 import Meer1 from "../Assets/Meer.webp";
+import Abdul1 from "../Assets/Abdul.webp";
 
 // ── MEMBER DATA ──────────────────────────────────────────────────
 const INITIAL_MEMBERS = [
@@ -225,6 +226,18 @@ const INITIAL_MEMBERS = [
     pos: { top: 84, left: 34 },
     connections: ["member-8", "member-9"]
   },
+  {
+    id: "member-17",
+    file: "17",
+    role: "Intelligence Analyst",
+    dept: "INTELLIGENCE",
+    name: "Abdul",
+    degree: "Computer Science",
+    funFact: "I love hiking",
+    photos: [Abdul1],
+    pos: { top: 36, left: 70 },
+    connections: ["member-10", "member-11"]
+  },
 ];
 
 const DEPARTMENTS = ["ALL UNITS", "EXECUTIVE", "ADVISORY", "OPERATIONS", "ADVOCACY", "DEVELOPMENT", "EVENTS", "INTELLIGENCE", "MEDIA"];
@@ -267,6 +280,7 @@ const DESKTOP_POS = {
   "member-14": { top: 8,  left: 40 }, // Danny
   "member-15": { top: 62, left: 44 }, // Briselda
   "member-16": { top: 84, left: 34 }, // Meer
+  "member-17": { top: 36, left: 70 }, // Abdul
   "member-6":  { top: 82, left: 50 }  // Akram
 };
 
@@ -286,6 +300,7 @@ const COMPACT_POS = {
   "member-14": { top: 6,  left: 40 }, // Danny
   "member-15": { top: 29, left: 64 }, // Briselda
   "member-16": { top: 90, left: 62 }, // Meer
+  "member-17": { top: 53, left: 12 }, // Abdul
   "member-6":  { top: 87, left: 34 }  // Akram
 };
 
@@ -294,7 +309,7 @@ const TILT = {
   "member-1": -4, "member-2": 3, "member-3": 5, "member-4": -2, "member-5": 4,
   "member-6": -3, "member-7": -5, "member-8": 2, "member-9": -4, "member-10": 5,
   "member-11": -2, "member-12": 3, "member-13": -5, "member-14": 2, "member-15": -3,
-  "member-16": 4
+  "member-16": 4, "member-17": -2
 };
 
 const getCompact = () =>
